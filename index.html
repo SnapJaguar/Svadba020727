@@ -4,8 +4,8 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="theme-color" content="#fbf7f0">
-<title>Никита и Лиза · 2 июля 2027</title>
-<meta name="description" content="Приглашение на свадьбу Никиты и Лизы. 2 июля 2027 года, начало банкета в 15:30.">
+<title>Лиза & Никита · 2 июля 2027</title>
+<meta name="description" content="Приглашение на свадьбу Лизы и Никиты. 2 июля 2027 года, начало банкета в 16:00.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400&family=Jost:wght@300;400;500&display=swap" rel="stylesheet">
@@ -83,13 +83,46 @@
     margin:0 0 1.1rem;
     padding-left:.42em;
   }
+  .hero-emblem{
+    display:inline-block;position:relative;
+    width:76px;height:64px;margin-bottom:1.2rem;
+    color:transparent;font-style:normal;
+  }
+  .hero-emblem::before,.hero-emblem::after{
+    content:"";position:absolute;width:46px;height:46px;top:4px;
+    border:2.4px solid #b89451;border-radius:50%;
+    box-shadow:0 3px 12px rgba(163,128,58,.2);
+  }
+  .hero-emblem::before{left:2px}
+  .hero-emblem::after{right:2px}
+  .hero-emblem span{
+    position:absolute;z-index:1;left:50%;top:50%;transform:translate(-50%,-50%);
+    color:#a98749;font-family:Georgia,serif;font-size:2rem;line-height:1;
+    text-shadow:0 1px 6px rgba(163,128,58,.25)
+  }
   .names{
     font-size:clamp(2.9rem,8.6vw,5.9rem);
     letter-spacing:.015em;
     color:#3a3128;
     font-weight:500;
   }
-  .names .amp{font-style:italic;color:var(--gold);font-weight:400;padding:0 .06em}
+  .names .amp{
+    display:inline-block;position:relative;vertical-align:middle;
+    width:.78em;height:.72em;margin:0 .08em;font-size:.72em;
+    color:transparent;font-style:normal;
+  }
+  .names .amp::before,.names .amp::after{
+    content:"";position:absolute;width:.48em;height:.48em;top:.08em;
+    border:1.8px solid #b89451;border-radius:50%;
+    box-shadow:0 1px 5px rgba(163,128,58,.12);
+  }
+  .names .amp::before{left:.02em}
+  .names .amp::after{right:.02em}
+  .names .amp span{
+    position:absolute;z-index:1;left:50%;top:.18em;transform:translateX(-50%);
+    color:#a98749;font-family:Georgia,serif;font-size:.55em;line-height:1;
+    text-shadow:0 1px 4px rgba(163,128,58,.2)
+  }
   .date-row{display:flex;align-items:center;gap:16px;margin:1.15rem 0 0}
   .date-row .line{width:clamp(26px,6vw,64px);height:1px;background:linear-gradient(90deg,transparent,var(--gold));}
   .date-row .line:last-child{background:linear-gradient(90deg,var(--gold),transparent)}
@@ -124,10 +157,12 @@
   .lily-a{top:4%;left:2%;width:clamp(74px,12vw,150px);transform:rotate(-18deg)}
   .lily-b{bottom:2%;right:2%;width:clamp(84px,14vw,170px);transform:rotate(22deg)}
   .lily-c{top:8%;right:5%;width:clamp(54px,8vw,96px);transform:rotate(150deg);opacity:.6}
-  .petal-fill{fill:#fffdf8;stroke:#e0cfa9;stroke-width:1.2}
-  .petal-inner{fill:#fbeee2;stroke:#e8d8bd;stroke-width:1}
-  .leaf-fill{fill:#b3c0a9;stroke:#93a48b;stroke-width:1;opacity:.9}
-  .stamen-line{stroke:#c9a86a;stroke-width:2.2;stroke-linecap:round;fill:none}
+  .lily-d{top:42%;left:1%;width:clamp(64px,11vw,140px);transform:rotate(25deg)}
+  .lily-e{top:42%;right:1%;width:clamp(64px,11vw,140px);transform:rotate(-25deg)}
+  .petal-fill{fill:url(#lilyPetal);stroke:#ddcba7;stroke-width:1.15;filter:drop-shadow(0 2px 2px rgba(145,119,75,.12))}
+  .petal-inner{fill:url(#lilyPetalInner);stroke:#e7d6b8;stroke-width:1}
+  .leaf-fill{fill:url(#lilyLeaf);stroke:#87997d;stroke-width:1;opacity:.96}
+  .stamen-line{stroke:#bd9855;stroke-width:2.2;stroke-linecap:round;fill:none}
   .stamen-dot{fill:#c9a86a}
 
   /* ---------- music toggle ---------- */
@@ -148,10 +183,26 @@
   .gallery-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(280px,1fr));gap:20px;margin-top:40px}
   .gallery-item{
     position:relative;aspect-ratio:4/5;border-radius:20px;overflow:hidden;
-    background:#eee;box-shadow:var(--shadow);
+    background:#eee;box-shadow:var(--shadow);cursor:pointer;
   }
   .gallery-item img{width:100%;height:100%;object-fit:cover;transition:transform .6s ease}
   .gallery-item:hover img{transform:scale(1.05)}
+
+  /* ---------- lightbox ---------- */
+  .lightbox{
+    position:fixed;inset:0;z-index:9999;
+    background:rgba(30,26,22,.85);backdrop-filter:blur(10px);
+    display:grid;place-items:center;padding:20px;
+    opacity:0;pointer-events:none;transition:opacity .3s ease;
+  }
+  .lightbox.open{opacity:1;pointer-events:auto}
+  .lightbox img{max-width:90vw;max-height:90vh;object-fit:contain;border-radius:12px;box-shadow:0 30px 60px rgba(0,0,0,.5)}
+  .lightbox-close{
+    position:absolute;top:24px;right:24px;width:44px;height:44px;border-radius:50%;
+    background:rgba(255,253,249,.15);border:1px solid rgba(255,253,249,.3);color:#fffdf8;
+    font-size:1.5rem;display:grid;place-items:center;cursor:pointer;transition:.2s;
+  }
+  .lightbox-close:hover{background:rgba(255,253,249,.3)}
 
   /* ---------- wishlist ---------- */
   .wish-item{text-align:center;padding:30px;background:var(--card);border-radius:24px;border:1px solid var(--line)}
@@ -177,6 +228,9 @@
   .btn-ghost:hover{background:rgba(195,163,92,.09);box-shadow:none}
   .section{padding:clamp(64px,11vw,128px) 20px}
   .section.alt{background:linear-gradient(180deg,#f7efe4,#f6ecdf)}
+  .section-head .divider{position:relative}
+  .section-head .divider svg{transform:rotate(-8deg)}
+  .section-head .divider .rule{opacity:.9}
   .wrap{max-width:1020px;margin:0 auto}
   .section-head{text-align:center;margin-bottom:clamp(34px,5vw,54px)}
   .section-eyebrow{
@@ -187,7 +241,7 @@
   .divider{display:flex;align-items:center;gap:14px;justify-content:center;margin:22px auto 0;max-width:260px}
   .divider .rule{flex:1;height:1px;background:linear-gradient(90deg,transparent,var(--gold-soft))}
   .divider .rule:last-child{background:linear-gradient(90deg,var(--gold-soft),transparent)}
-  .divider svg{width:26px;height:26px;flex:none;opacity:.85}
+  .divider svg{width:34px;height:34px;flex:none;opacity:.95;filter:drop-shadow(0 3px 5px rgba(140,110,60,.13))}
   .card{
     background:var(--card);
     border:1px solid rgba(195,163,92,.22);
@@ -239,11 +293,6 @@
   .venue .mapart svg{display:block;width:100%;height:auto}
   .venue .btn{margin-top:.4rem}
 
-  /* ---------- dress code ---------- */
-  .dress{text-align:center;max-width:640px;margin:0 auto}
-  .dress p{color:var(--muted);margin-bottom:1.6rem}
-  .swatches{display:flex;justify-content:center;gap:14px;flex-wrap:wrap}
-  .swatch{width:clamp(40px,7vw,54px);height:clamp(40px,7vw,54px);border-radius:50%;border:3px solid #fffdf9;box-shadow:0 8px 20px -10px rgba(80,60,30,.45)}
 
   /* ---------- rsvp ---------- */
   .rsvp-card{max-width:720px;margin:0 auto;padding:clamp(24px,5vw,48px)}
@@ -291,6 +340,8 @@
   footer .monogram span{font-style:italic;color:var(--gold-deep);padding:0 .1em}
   footer .date{display:block;margin-top:.6rem;font-size:.78rem;letter-spacing:.34em;text-transform:uppercase;color:var(--muted);padding-left:.34em}
   footer .love{margin-top:1.4rem;color:var(--muted);font-size:.95rem}
+  footer .music-credit{margin-top:1rem;color:#9a8d7a;font-size:.7rem;letter-spacing:.02em}
+  footer .music-credit a{color:var(--gold-deep);text-underline-offset:3px}
 
   /* ---------- responsive ---------- */
   @media (max-width:760px){
@@ -328,6 +379,20 @@
       <stop offset="0" stop-color="#e3cfa6" stop-opacity=".6"/>
       <stop offset="1" stop-color="#e3cfa6" stop-opacity="0"/>
     </linearGradient>
+    <linearGradient id="lilyPetal" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#fffefa"/>
+      <stop offset=".48" stop-color="#fffaf0"/>
+      <stop offset="1" stop-color="#eadcc3"/>
+    </linearGradient>
+    <linearGradient id="lilyPetalInner" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#fffdf7"/>
+      <stop offset="1" stop-color="#f2e4cf"/>
+    </linearGradient>
+    <linearGradient id="lilyLeaf" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#d4ddc9"/>
+      <stop offset=".55" stop-color="#a8b99a"/>
+      <stop offset="1" stop-color="#758b70"/>
+    </linearGradient>
 
     <symbol id="lily" viewBox="-80 -80 160 160">
       <path class="leaf-fill" d="M0,12 C-24,34 -32,60 -27,80 C-12,60 -4,36 7,14 Z"/>
@@ -359,16 +424,125 @@
       <circle cx="0" cy="4" r="6" fill="#f4e3c4" stroke="#d9c08c" stroke-width="1"/>
     </symbol>
 
-    <g id="swanShape">
-      <path d="M58,148 C44,136 38,120 42,108 C50,124 60,134 72,140 Z" fill="#f4e9d6" stroke="#ddc9a3" stroke-width="1.1" stroke-linejoin="round"/>
-      <path d="M158,150 C172,128 184,104 190,82" fill="none" stroke="url(#swanBody)" stroke-width="17" stroke-linecap="round"/>
-      <path d="M158,150 C172,128 184,104 190,82" fill="none" stroke="#ddc9a3" stroke-width="1.2" stroke-linecap="round" stroke-dasharray="0.1 2.4" opacity=".9"/>
-      <circle cx="192" cy="80" r="12.5" fill="url(#swanBody)" stroke="#ddc9a3" stroke-width="1.2"/>
-      <path d="M203,74 L225,82 L204,89 Z" fill="#cf9b52" stroke="#b7853e" stroke-width=".8" stroke-linejoin="round"/>
-      <circle cx="197" cy="76" r="1.9" fill="#5b4a35"/>
-      <path d="M58,166 C66,138 100,124 136,128 C162,131 180,146 184,160 C188,174 172,190 144,196 C112,203 74,199 60,188 C50,180 52,172 58,166 Z" fill="url(#swanBody)" stroke="#ddc9a3" stroke-width="1.3" stroke-linejoin="round"/>
-      <path d="M88,152 C108,138 140,138 162,152 C142,168 106,168 88,152 Z" fill="#f7eddb" stroke="#e2d0ae" stroke-width="1.1"/>
-      <path d="M100,152 C118,145 142,145 158,152" fill="none" stroke="#e6d5b4" stroke-width="1"/>
+    <symbol id="lilyBouquet" viewBox="-120 -120 240 240">
+      <path d="M0,80 Q -30,20 -60,-10" fill="none" stroke="#93a48b" stroke-width="3" stroke-linecap="round"/>
+      <path d="M0,80 Q 40,30 70,-20" fill="none" stroke="#93a48b" stroke-width="2.5" stroke-linecap="round"/>
+      <path d="M-20,40 Q -50,50 -70,30" fill="none" stroke="#b3c0a9" stroke-width="2" stroke-linecap="round"/>
+      <path d="M20,50 Q 50,60 75,45" fill="none" stroke="#b3c0a9" stroke-width="2" stroke-linecap="round"/>
+      
+      <path class="leaf-fill" d="M-40,10 C-60,25 -80,10 -90,-10 C-75,0 -60,0 -40,10 Z"/>
+      <path class="leaf-fill" d="M40,20 C65,35 85,25 95,5 C80,10 -65,15 40,20 Z"/>
+
+      <!-- Center Lily -->
+      <g transform="translate(0, -30)">
+        <path class="leaf-fill" d="M0,12 C-24,34 -32,60 -27,80 C-12,60 -4,36 7,14 Z"/>
+        <path class="leaf-fill" d="M0,12 C24,34 32,60 27,80 C12,60 4,36 -7,14 Z"/>
+        <g class="petals-outer">
+          <path class="petal-fill" d="M0,-4 C-16,-26 -19,-54 0,-72 C19,-54 16,-26 0,-4 Z"/>
+          <path class="petal-fill" d="M0,-4 C-16,-26 -19,-54 0,-72 C19,-54 16,-26 0,-4 Z" transform="rotate(60)"/>
+          <path class="petal-fill" d="M0,-4 C-16,-26 -19,-54 0,-72 C19,-54 16,-26 0,-4 Z" transform="rotate(120)"/>
+          <path class="petal-fill" d="M0,-4 C-16,-26 -19,-54 0,-72 C19,-54 16,-26 0,-4 Z" transform="rotate(180)"/>
+          <path class="petal-fill" d="M0,-4 C-16,-26 -19,-54 0,-72 C19,-54 16,-26 0,-4 Z" transform="rotate(240)"/>
+          <path class="petal-fill" d="M0,-4 C-16,-26 -19,-54 0,-72 C19,-54 16,-26 0,-4 Z" transform="rotate(300)"/>
+        </g>
+        <g class="petals-inner">
+          <path class="petal-inner" d="M0,-2 C-9,-16 -11,-32 0,-44 C11,-32 9,-16 0,-2 Z" transform="rotate(30)"/>
+          <path class="petal-inner" d="M0,-2 C-9,-16 -11,-32 0,-44 C11,-32 9,-16 0,-2 Z" transform="rotate(90)"/>
+          <path class="petal-inner" d="M0,-2 C-9,-16 -11,-32 0,-44 C11,-32 9,-16 0,-2 Z" transform="rotate(150)"/>
+          <path class="petal-inner" d="M0,-2 C-9,-16 -11,-32 0,-44 C11,-32 9,-16 0,-2 Z" transform="rotate(210)"/>
+          <path class="petal-inner" d="M0,-2 C-9,-16 -11,-32 0,-44 C11,-32 9,-16 0,-2 Z" transform="rotate(270)"/>
+          <path class="petal-inner" d="M0,-2 C-9,-16 -11,-32 0,-44 C11,-32 9,-16 0,-2 Z" transform="rotate(330)"/>
+        </g>
+        <g fill="none" stroke="#e5d2ad" stroke-width="1" opacity=".8" stroke-linecap="round">
+          <path d="M0,-5 Q-2,-34 0,-67"/>
+          <path d="M-3,-4 Q-23,-27 -48,-42"/>
+          <path d="M3,-4 Q23,-27 48,-42"/>
+        </g>
+        <g class="stamens">
+          <path class="stamen-line" d="M0,8 L0,-24"/>
+          <path class="stamen-line" d="M0,8 L-13,-20"/>
+          <path class="stamen-line" d="M0,8 L13,-20"/>
+          <circle class="stamen-dot" cx="0" cy="-26" r="3"/>
+          <circle class="stamen-dot" cx="-15" cy="-22" r="2.6"/>
+          <circle class="stamen-dot" cx="15" cy="-22" r="2.6"/>
+        </g>
+        <circle cx="0" cy="4" r="6" fill="#f4e3c4" stroke="#d9c08c" stroke-width="1"/>
+      </g>
+
+      <!-- Bud Left -->
+      <g transform="translate(-50, -60) rotate(-35) scale(0.65)">
+        <path class="petal-fill" d="M0,0 C-15,-20 -20,-40 0,-60 C20,-40 15,-20 0,0 Z"/>
+        <path class="leaf-fill" d="M-5,-10 C-12,-20 -8,-35 0,-45 C-5,-30 -8,-20 -5,-10 Z"/>
+      </g>
+
+      <!-- Lily Right -->
+      <g transform="translate(55, 10) rotate(25) scale(0.7)">
+        <path class="petal-fill" d="M0,-4 C-16,-26 -19,-54 0,-72 C19,-54 16,-26 0,-4 Z"/>
+        <path class="petal-fill" d="M0,-4 C-16,-26 -19,-54 0,-72 C19,-54 16,-26 0,-4 Z" transform="rotate(60)"/>
+        <path class="petal-fill" d="M0,-4 C-16,-26 -19,-54 0,-72 C19,-54 16,-26 0,-4 Z" transform="rotate(120)"/>
+        <path class="petal-fill" d="M0,-4 C-16,-26 -19,-54 0,-72 C19,-54 16,-26 0,-4 Z" transform="rotate(180)"/>
+        <path class="petal-fill" d="M0,-4 C-16,-26 -19,-54 0,-72 C19,-54 16,-26 0,-4 Z" transform="rotate(240)"/>
+        <path class="petal-fill" d="M0,-4 C-16,-26 -19,-54 0,-72 C19,-54 16,-26 0,-4 Z" transform="rotate(300)"/>
+        <circle cx="0" cy="4" r="5" fill="#f4e3c4" stroke="#d9c08c" stroke-width="1"/>
+      </g>
+    </symbol>
+
+    <g id="twoSwans">
+      <!-- Water ripples & reflection -->
+      <ellipse cx="220" cy="238" rx="190" ry="18" fill="url(#waterGrad)"/>
+      <path d="M80 242 Q150 252 220 242 T360 242" fill="none" stroke="#d8c39a" stroke-width="1.3" opacity=".65"/>
+      <path d="M110 255 Q170 262 230 255 T330 255" fill="none" stroke="#d8c39a" stroke-width="1.1" opacity=".45"/>
+      <path d="M140 266 Q190 270 240 266 T300 266" fill="none" stroke="#d8c39a" stroke-width="0.9" opacity=".3"/>
+
+      <!-- Swan 1 (Left, facing right/center) -->
+      <g transform="translate(130, 140)">
+        <!-- Body & Wings -->
+        <path d="M-65 55 C-45 22 -5 12 35 32 C58 44 80 62 74 84 C68 106 32 115 -22 110 C-52 107 -75 85 -65 55 Z" fill="url(#swanBody)" stroke="#d9c59e" stroke-width="1.6"/>
+        <!-- Wing feathers layered -->
+        <path d="M-45 65 C-22 42 8 48 38 65 C22 82 -8 92 -45 65 Z" fill="#fcf8f0" stroke="#ebd6b0" stroke-width="1"/>
+        <path d="M-28 75 C-8 58 12 63 32 78 C16 88 -5 92 -28 75 Z" fill="#ffffff" stroke="#ebd6b0" stroke-width="0.8"/>
+        <path d="M-15 85 C2 72 20 76 25 86" fill="none" stroke="#ebd6b0" stroke-width="0.7"/>
+
+        <!-- Neck curving up and right to form left side of heart -->
+        <path d="M-25 40 C-32 5 -15 -30 22 -55 C42 -72 68 -78 82 -60 C89 -50 86 -38 76 -28 C62 -14 42 12 28 35" fill="none" stroke="url(#swanBody)" stroke-width="20" stroke-linecap="round"/>
+        <path d="M-25 40 C-32 5 -15 -30 22 -55 C42 -72 68 -78 82 -60 C89 -50 86 -38 76 -28 C62 -14 42 12 28 35" fill="none" stroke="#d9c59e" stroke-width="1.3" stroke-linecap="round" stroke-dasharray="0.4 3.2" opacity=".85"/>
+        
+        <!-- Head -->
+        <circle cx="82" cy="-52" r="11.5" fill="#fffefb" stroke="#d9c59e" stroke-width="1.2"/>
+        <!-- Beak -->
+        <path d="M92 -50 L110 -42 L93 -35 Z" fill="#d4903f" stroke="#b3722a" stroke-width="0.9" stroke-linejoin="round"/>
+        <path d="M92 -50 L98 -47 Z" stroke="#3b342c" stroke-width="1.5"/>
+        <!-- Eye -->
+        <circle cx="86" cy="-55" r="1.8" fill="#3b342c"/>
+        <circle cx="86.5" cy="-55.5" r="0.6" fill="#fff"/>
+      </g>
+
+      <!-- Swan 2 (Right, facing left/center) -->
+      <g transform="translate(310, 140) scale(-1, 1)">
+        <!-- Body & Wings -->
+        <path d="M-65 55 C-45 22 -5 12 35 32 C58 44 80 62 74 84 C68 106 32 115 -22 110 C-52 107 -75 85 -65 55 Z" fill="url(#swanBody)" stroke="#d9c59e" stroke-width="1.6"/>
+        <!-- Wing feathers layered -->
+        <path d="M-45 65 C-22 42 8 48 38 65 C22 82 -8 92 -45 65 Z" fill="#fcf8f0" stroke="#ebd6b0" stroke-width="1"/>
+        <path d="M-28 75 C-8 58 12 63 32 78 C16 88 -5 92 -28 75 Z" fill="#ffffff" stroke="#ebd6b0" stroke-width="0.8"/>
+        <path d="M-15 85 C2 72 20 76 25 86" fill="none" stroke="#ebd6b0" stroke-width="0.7"/>
+
+        <!-- Neck curving up and left to form right side of heart -->
+        <path d="M-25 40 C-32 5 -15 -30 22 -55 C42 -72 68 -78 82 -60 C89 -50 86 -38 76 -28 C62 -14 42 12 28 35" fill="none" stroke="url(#swanBody)" stroke-width="20" stroke-linecap="round"/>
+        <path d="M-25 40 C-32 5 -15 -30 22 -55 C42 -72 68 -78 82 -60 C89 -50 86 -38 76 -28 C62 -14 42 12 28 35" fill="none" stroke="#d9c59e" stroke-width="1.3" stroke-linecap="round" stroke-dasharray="0.4 3.2" opacity=".85"/>
+        
+        <!-- Head -->
+        <circle cx="82" cy="-52" r="11.5" fill="#fffefb" stroke="#d9c59e" stroke-width="1.2"/>
+        <!-- Beak -->
+        <path d="M92 -50 L110 -42 L93 -35 Z" fill="#d4903f" stroke="#b3722a" stroke-width="0.9" stroke-linejoin="round"/>
+        <path d="M92 -50 L98 -47 Z" stroke="#3b342c" stroke-width="1.5"/>
+        <!-- Eye -->
+        <circle cx="86" cy="-55" r="1.8" fill="#3b342c"/>
+        <circle cx="86.5" cy="-55.5" r="0.6" fill="#fff"/>
+      </g>
+
+      <!-- Golden heart accent where beaks meet -->
+      <path d="M220 72 C220 67 226 60 232 60 C238 60 242 66 242 72 C242 81 220 93 220 93 C220 93 198 81 198 72 C198 66 202 60 208 60 C214 60 220 67 220 72 Z" fill="#c3a35c" opacity=".9" filter="drop-shadow(0 0 8px rgba(195,163,92,.7))"/>
+      <path d="M220 76 C220 73 223 68 227 68 C231 68 233 72 233 76 C233 82 220 89 220 89 C220 89 207 82 207 76 C207 72 209 68 213 68 C217 68 220 73 220 76 Z" fill="#fbeee2" opacity=".6"/>
     </g>
   </defs>
 </svg>
@@ -378,20 +552,17 @@
 <button class="music-toggle" id="musicToggle" aria-label="Включить музыку">
   <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 18V5l12-2v13"></path><circle cx="6" cy="18" r="3"></circle><circle cx="18" cy="16" r="3"></circle></svg>
 </button>
-<audio id="bgMusic" loop>
-  <source src="https://www.soundhelix.com/examples/mp3/SoundHelix-Song-1.mp3" type="audio/mpeg">
+<audio id="bgMusic" loop preload="none">
+  <source src="https://www.orangefreesounds.com/wp-content/uploads/2017/02/Salut-d-amour.mp3" type="audio/mpeg">
 </audio>
 
 <!-- ================= HERO ================= -->
 
 <header class="hero">
-  <svg class="lily lily-a" viewBox="-80 -80 160 160" aria-hidden="true"><use href="#lily"/></svg>
-  <svg class="lily lily-c" viewBox="-80 -80 160 160" aria-hidden="true"><use href="#lily"/></svg>
-  <svg class="lily lily-b" viewBox="-80 -80 160 160" aria-hidden="true"><use href="#lily"/></svg>
-
   <div class="hero-inner">
+    <div class="hero-emblem" aria-label="&"><span>&</span></div>
     <p class="eyebrow">Приглашение на свадьбу</p>
-    <h1 class="names">Никита <span class="amp">&amp;</span> Лиза</h1>
+    <h1 class="names">Лиза & Никита</h1>
 
     <div class="date-row">
       <span class="line"></span>
@@ -399,48 +570,19 @@
       <span class="line"></span>
     </div>
 
-    <svg class="swans" viewBox="0 0 440 280" role="img" aria-label="Пара белых лебедей">
-      <ellipse cx="220" cy="232" rx="170" ry="18" fill="url(#waterGrad)"/>
-      <g fill="none" stroke="#d8c39a" stroke-linecap="round" opacity=".75">
-        <path d="M92 234 q24 7 48 0" stroke-width="1.4"/>
-        <path d="M158 246 q30 7 60 0" stroke-width="1.4"/>
-        <path d="M300 234 q24 7 48 0" stroke-width="1.4"/>
-        <path d="M224 254 q30 6 60 0" stroke-width="1.4"/>
-      </g>
-      <use href="#swanShape"/>
-      <g transform="translate(440,0) scale(-1,1)"><use href="#swanShape"/></g>
-    </svg>
+    <img class="swans" src="Лебединое сердце из белых перьев.png" alt="Лебединое сердце из белых перьев" />
 
     <div class="time-chip">
       <span>Начало банкета</span>
-      <strong>15:30</strong>
+      <strong>16:00</strong>
     </div>
 
     <a class="btn" href="#rsvp">Подтвердить присутствие</a>
-    <a class="scroll-cue" href="#countdown" aria-label="Прокрутить вниз">&#8964;</a>
+    <a class="scroll-cue" href="#invite" aria-label="Прокрутить вниз">&#8964;</a>
   </div>
 </header>
 
-<!-- ================= COUNTDOWN ================= -->
-<section class="section alt" id="countdown">
-  <div class="wrap">
-    <div class="section-head reveal">
-      <p class="section-eyebrow">Мы считаем дни</p>
-      <h2 class="section-title">До нашей свадьбы осталось</h2>
-      <div class="divider">
-        <span class="rule"></span>
-        <svg viewBox="-80 -80 160 160" aria-hidden="true"><use href="#lily"/></svg>
-        <span class="rule"></span>
-      </div>
-    </div>
-    <div class="countdown reveal" id="countdownGrid">
-      <div class="cd-cell"><span class="cd-num" id="cd-days">000</span><span class="cd-label">дней</span></div>
-      <div class="cd-cell"><span class="cd-num" id="cd-hours">00</span><span class="cd-label">часов</span></div>
-      <div class="cd-cell"><span class="cd-num" id="cd-mins">00</span><span class="cd-label">минут</span></div>
-      <div class="cd-cell"><span class="cd-num" id="cd-secs">00</span><span class="cd-label">секунд</span></div>
-    </div>
-  </div>
-</section>
+
 
 <!-- ================= LETTER ================= -->
 <section class="section" id="invite">
@@ -497,27 +639,17 @@
     </div>
     <div class="timeline">
       <div class="tl-item reveal">
-        <div class="tl-time">15:00</div>
+        <div class="tl-time">15:30</div>
         <div class="tl-title">Сбор гостей</div>
         <div class="tl-text">Приветственные напитки и лёгкие закуски</div>
       </div>
       <div class="tl-item reveal">
-        <div class="tl-time">15:30</div>
+        <div class="tl-time">16:00</div>
         <div class="tl-title">Начало банкета</div>
         <div class="tl-text">Поздравления, тосты и первый танец</div>
       </div>
       <div class="tl-item reveal">
-        <div class="tl-time">17:30</div>
-        <div class="tl-title">Свадебный торт</div>
-        <div class="tl-text">Сладкий момент и фотографии</div>
-      </div>
-      <div class="tl-item reveal">
-        <div class="tl-time">19:30</div>
-        <div class="tl-title">Живая музыка</div>
-        <div class="tl-text">Танцы и хорошее настроение</div>
-      </div>
-      <div class="tl-item reveal">
-        <div class="tl-time">22:00</div>
+        <div class="tl-time">00:00</div>
         <div class="tl-title">Завершение вечера</div>
         <div class="tl-text">Фейерверк и тёплые объятия на прощание</div>
       </div>
@@ -539,17 +671,19 @@
     </div>
     <div class="card venue reveal">
       <div>
-        <h3>Загородный клуб «Липовая аллея»</h3>
-        <p class="addr">Московская область, деревня Липки, Прудовая улица, 1</p>
+        <h3>Загородный клуб «Высокий берег»</h3>
+        <p class="addr">Ростов-на-Дону, ул. Левобережная, 27</p>
         <div class="row">
           <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>
-          <span>Сбор гостей в 15:00, начало банкета — в 15:30</span>
+          <span>Сбор гостей в 15:30, начало банкета — в 16:00</span>
         </div>
         <div class="row">
           <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 21s-7-5.6-7-11a7 7 0 1 1 14 0c0 5.4-7 11-7 11z"/><circle cx="12" cy="10" r="2.6"/></svg>
           <span>Для гостей организован трансфер от метро — подробности пришлём ближе к дате</span>
         </div>
-        <a class="btn btn-ghost" href="https://yandex.ru/maps/?text=%D0%9C%D0%BE%D1%81%D0%BA%D0%BE%D0%B2%D1%81%D0%BA%D0%B0%D1%8F%20%D0%BE%D0%B1%D0%BB%D0%B0%D1%81%D1%82%D1%8C%2C%20%D0%B4%D0%B5%D1%80%D0%B5%D0%B2%D0%BD%D1%8F%20%D0%9B%D0%B8%D0%BF%D0%BA%D0%B8%2C%20%D0%9F%D1%80%D1%83%D0%B4%D0%BE%D0%B2%D0%B0%D1%8F%20%D1%83%D0%BB%D0%B8%D1%86%D0%B0%2C%201" target="_blank" rel="noopener">Открыть на карте</a>
+        <div style="display:flex;gap:10px;flex-wrap:wrap;margin-top:.6rem;">
+          <a class="btn btn-ghost" href="https://yandex.ru/maps/?text=%D0%A0%D0%BE%D1%81%D1%82%D0%BE%D0%B2-%D0%BD%D0%B0-%D0%94%D0%BE%D0%BD%D1%83%2C%20%D1%83%D0%BB%D0%B8%D1%86%D0%B0%20%D0%9B%D0%B5%D0%B2%D0%BE%D0%B1%D0%B5%D1%80%D0%B5%D0%B6%D0%BD%D0%B0%D1%8F%2C%2027" target="_blank" rel="noopener">Открыть на карте</a>
+        </div>
       </div>
       <div class="mapart" aria-hidden="true">
         <svg viewBox="0 0 320 300">
@@ -578,32 +712,7 @@
   </div>
 </section>
 
-<!-- ================= DRESS CODE ================= -->
-<section class="section alt" id="dresscode">
-  <div class="wrap">
-    <div class="section-head reveal">
-      <p class="section-eyebrow">Детали</p>
-      <h2 class="section-title">Дресс-код</h2>
-      <div class="divider">
-        <span class="rule"></span>
-        <svg viewBox="-80 -80 160 160" aria-hidden="true"><use href="#lily"/></svg>
-        <span class="rule"></span>
-      </div>
-    </div>
-    <div class="dress reveal">
-      <p>Мы будем рады, если вы поддержите палитру праздника — нежные пастельные и природные оттенки. Пожалуйста, избегайте белого и чёрного.</p>
-      <div class="swatches" aria-hidden="true">
-        <span class="swatch" style="background:#e8d5c4"></span>
-        <span class="swatch" style="background:#cdb7a3"></span>
-        <span class="swatch" style="background:#d9c3a0"></span>
-        <span class="swatch" style="background:#b8c4ae"></span>
-        <span class="swatch" style="background:#f0dfe0"></span>
-        <span class="swatch" style="background:#f3e6da"></span>
-      </div>
-      <p style="margin-top:1.8rem;font-size:.95rem">Вместо цветов — бутылочка хорошего вина для нашей коллекции: через пару дней после свадьбы мы улетаем в свадебное путешествие.</p>
-    </div>
-  </div>
-</section>
+
 
 <!-- ================= RSVP ================= -->
 <section class="section" id="rsvp">
@@ -663,7 +772,7 @@
       <div class="form-actions">
         <button class="btn" type="submit">Отправить ответ</button>
       </div>
-      <p class="form-note">Пожалуйста, ответьте до 1 мая 2027 года</p>
+      <p class="form-note">Пожалуйста, ответьте до 16 июня 2027 года</p>
     </form>
 
     <div class="card rsvp-card form-done" id="formDone" hidden>
@@ -684,35 +793,14 @@
   <div class="monogram">Н <span>&amp;</span> Л</div>
   <span class="date">2 июля 2027</span>
   <p class="love">С любовью и нетерпением ждём встречи</p>
+  <p class="music-credit">Музыка: Edward Elgar — «Salut d’Amour», исполнение Emanuel Salvador · <a href="https://creativecommons.org/licenses/by/3.0/" target="_blank" rel="noopener">CC BY 3.0</a></p>
 </footer>
 
 <script>
 (function(){
   'use strict';
 
-  /* ---------- countdown ---------- */
-  var target = new Date('2027-07-02T15:30:00+03:00').getTime();
-  var el = {
-    d: document.getElementById('cd-days'),
-    h: document.getElementById('cd-hours'),
-    m: document.getElementById('cd-mins'),
-    s: document.getElementById('cd-secs')
-  };
-  function pad(n){ return n < 10 ? '0' + n : String(n); }
-  function tick(){
-    var diff = Math.max(0, target - Date.now());
-    var total = Math.floor(diff / 1000);
-    var days = Math.floor(total / 86400);
-    var hours = Math.floor(total % 86400 / 3600);
-    var mins = Math.floor(total % 3600 / 60);
-    var secs = total % 60;
-    el.d.textContent = days > 99 ? String(days) : pad(days);
-    el.h.textContent = pad(hours);
-    el.m.textContent = pad(mins);
-    el.s.textContent = pad(secs);
-  }
-  tick();
-  setInterval(tick, 1000);
+
 
   /* ---------- reveal on scroll ---------- */
   var revealEls = document.querySelectorAll('.reveal');
@@ -824,15 +912,47 @@
   musicBtn.addEventListener('click', function(){
     if (isPlaying){
       bgMusic.pause();
+      isPlaying = false;
       musicBtn.classList.remove('playing');
       musicBtn.setAttribute('aria-label', 'Включить музыку');
     } else {
       bgMusic.play().then(function(){
+        isPlaying = true;
         musicBtn.classList.add('playing');
         musicBtn.setAttribute('aria-label', 'Выключить музыку');
-      }).catch(function(e){ console.log('Audio autoplay blocked', e); });
+      }).catch(function(e){
+        isPlaying = false;
+        console.log('Не удалось загрузить музыку', e);
+      });
     }
-    isPlaying = !isPlaying;
+  });
+
+  /* ---------- lightbox gallery ---------- */
+  var lightbox = document.createElement('div');
+  lightbox.className = 'lightbox';
+  lightbox.id = 'lightbox';
+  lightbox.innerHTML = '<button class="lightbox-close" aria-label="Закрыть">&times;</button><img src="" alt="Фото">';
+  document.body.appendChild(lightbox);
+
+  var lbImg = lightbox.querySelector('img');
+  var lbClose = lightbox.querySelector('.lightbox-close');
+
+  document.querySelectorAll('.gallery-item img').forEach(function(img){
+    img.addEventListener('click', function(){
+      lbImg.src = img.src;
+      lightbox.classList.add('open');
+    });
+  });
+
+  function closeLightbox(){
+    lightbox.classList.remove('open');
+  }
+  lbClose.addEventListener('click', closeLightbox);
+  lightbox.addEventListener('click', function(e){
+    if (e.target === lightbox) closeLightbox();
+  });
+  document.addEventListener('keydown', function(e){
+    if (e.key === 'Escape') closeLightbox();
   });
 })();
 </script>
