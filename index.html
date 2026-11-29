@@ -536,7 +536,7 @@
   <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 18V5l12-2v13"></path><circle cx="6" cy="18" r="3"></circle><circle cx="18" cy="16" r="3"></circle></svg>
 </button>
 <audio id="bgMusic" loop preload="none">
-  <source src="music.mp3" type="audio/mpeg">
+  <source src="sound.mp3" type="audio/mpeg">
 </audio>
 
 <!-- ================= HERO ================= -->
@@ -625,7 +625,12 @@
     </div>
     <div class="timeline">
       <div class="tl-item reveal">
-        <div class="tl-time">15:30</div>
+        <div class="tl-time">13:30</div>
+        <div class="tl-title">Торжественная роспись в ЗАГС</div>
+        <div class="tl-text">Университетский пер., 48/2А</div>
+      </div>
+      <div class="tl-item reveal">
+        <div class="tl-time">15:00</div>
         <div class="tl-title">Сбор гостей</div>
         <div class="tl-text">Приветственные напитки и лёгкие закуски</div>
       </div>
@@ -637,7 +642,7 @@
       <div class="tl-item reveal">
         <div class="tl-time">00:00</div>
         <div class="tl-title">Завершение вечера</div>
-        <div class="tl-text">Фейерверк и тёплые объятия на прощание</div>
+        <div class="tl-text">Тёплые объятия на прощание</div>
       </div>
     </div>
   </div>
@@ -655,13 +660,48 @@
         <span class="rule"></span>
       </div>
     </div>
+    <div class="card venue reveal" style="margin-bottom: 30px;">
+      <div>
+        <h3>Дворец бракосочетания (ЗАГС)</h3>
+        <p class="addr">Ростов-на-Дону, Университетский пер., 48/2А</p>
+        <div class="row">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>
+          <span>Начало в 14:00</span>
+        </div>
+        <div style="display:flex;gap:10px;flex-wrap:wrap;margin-top:.6rem;">
+          <a class="btn btn-ghost" href="https://yandex.ru/maps/?text=%D0%A0%D0%BE%D1%81%D1%82%D0%BE%D0%B2-%D0%BD%D0%B0-%D0%94%D0%BE%D0%BD%D1%83%2C%20%D0%A3%D0%BD%D0%B8%D0%B2%D0%B5%D1%80%D1%81%D0%B8%D1%82%D0%B5%D1%82%D1%81%D0%BA%D0%B8%D0%B9%20%D0%BF%D0%B5%D1%80.%2C%2048%2F2%D0%90" target="_blank" rel="noopener">Открыть на карте</a>
+        </div>
+      </div>
+      <div class="mapart" aria-hidden="true">
+        <svg viewBox="0 0 320 300">
+          <rect width="320" height="300" fill="#f1e6d2"/>
+          <path d="M0 60 Q80 40 160 70 T320 50" fill="none" stroke="#e2d3b8" stroke-width="26"/>
+          <path d="M0 220 Q90 200 170 226 T320 210" fill="none" stroke="#e2d3b8" stroke-width="20"/>
+          <path d="M60 0 Q70 90 44 160 T70 300" fill="none" stroke="#e6d8bf" stroke-width="12"/>
+          <path d="M250 0 Q240 110 268 190 T250 300" fill="none" stroke="#e6d8bf" stroke-width="10"/>
+          <path d="M0 140 Q120 120 200 148 T320 136" fill="none" stroke="#dccbb0" stroke-width="7" stroke-dasharray="10 8"/>
+          <g fill="#c8d3bd">
+            <circle cx="60" cy="100" r="18"/><circle cx="270" cy="90" r="16"/>
+            <circle cx="50" cy="240" r="14"/><circle cx="280" cy="240" r="20"/>
+          </g>
+          <g transform="translate(160,150)">
+            <path d="M0 14 C-14 2 -14 -12 0 -2 C14 -12 14 2 0 14 Z" fill="#c3a35c" stroke="#a3813a" stroke-width="1.2"/>
+            <circle cx="0" cy="-30" r="16" fill="#c3a35c" opacity=".16"/>
+            <circle cx="0" cy="-30" r="7" fill="#c3a35c"/>
+            <path d="M0 -8 L0 -20" stroke="#a3813a" stroke-width="2"/>
+          </g>
+          <path d="M16 288 L230 288" stroke="#bda880" stroke-width="1.4"/>
+          <text x="16" y="282" font-family="Jost, sans-serif" font-size="9" letter-spacing="3" fill="#a38f6b">UNIVERSITETSKY</text>
+        </svg>
+      </div>
+    </div>
     <div class="card venue reveal">
       <div>
         <h3>Загородный клуб «Высокий берег»</h3>
         <p class="addr">Ростов-на-Дону, ул. Левобережная, 27</p>
         <div class="row">
           <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>
-          <span>Сбор гостей в 15:30, начало банкета — в 16:00</span>
+          <span>Сбор гостей в 15:00, начало банкета — в 16:00</span>
         </div>
 
         <div style="display:flex;gap:10px;flex-wrap:wrap;margin-top:.6rem;">
@@ -738,10 +778,10 @@
           <div class="field">
             <span class="field-label">Напитки</span>
             <div class="choice">
-              <label><input type="checkbox" name="drinks" value="wine"> Вино</label>
-              <label><input type="checkbox" name="drinks" value="champagne"> Шампанское</label>
-              <label><input type="checkbox" name="drinks" value="strong"> Крепкие</label>
-              <label><input type="checkbox" name="drinks" value="soft"> Безалкогольные</label>
+              <label><input type="checkbox" name="drinks" value="Вино"> Вино</label>
+              <label><input type="checkbox" name="drinks" value="Шампанское"> Шампанское</label>
+              <label><input type="checkbox" name="drinks" value="Крепкие"> Крепкие</label>
+              <label><input type="checkbox" name="drinks" value="Безалкогольные"> Безалкогольные</label>
             </div>
           </div>
         </div>
@@ -860,7 +900,7 @@
     });
 
     // Укажите здесь URL вашего веб-приложения Google Apps Script для сбора ответов в Google Таблицу
-    var GOOGLE_SCRIPT_URL = ''; // Например: 'https://script.google.com/macros/s/...'
+    var GOOGLE_SCRIPT_URL = 'https://script.google.com/macros/s/AKfycbySW9lvbVoJUtHBu6jpUCaSz0jmPzhGjxro7Js5LH-DymlX5gkEWxytKxnoC0QLCmfInQ/exec';
 
     var targetUrl = GOOGLE_SCRIPT_URL ? GOOGLE_SCRIPT_URL : '/api/rsvp';
     var fetchOptions = {
@@ -889,6 +929,7 @@
   /* ---------- music toggle ---------- */
   var musicBtn = document.getElementById('musicToggle');
   var bgMusic = document.getElementById('bgMusic');
+  bgMusic.volume = 0.5;
   var isPlaying = false;
 
   musicBtn.addEventListener('click', function(){
